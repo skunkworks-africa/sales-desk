@@ -1,0 +1,13 @@
+name: Sales Cloud production smoke
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify live public entry, legacy cutover and anonymous denial
+        run: python3 scripts/verify_sales_cloud.py
